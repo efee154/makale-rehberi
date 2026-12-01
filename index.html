@@ -34,28 +34,7 @@
   --rule-hair: 1px; --rule-heavy: 3px;
   --tracking-display: -0.015em; --display-weight: 600;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-paper: oklch(22% 0.018 50); --color-paper-2: oklch(26% 0.02 50); --color-paper-3: oklch(30% 0.022 50);
-    --color-ink: oklch(93% 0.02 80); --color-ink-2: oklch(86% 0.02 75); --color-muted: oklch(70% 0.025 65);
-    --color-rule: oklch(34% 0.022 50); --color-rule-2: oklch(48% 0.03 50);
-    --color-deep: oklch(30% 0.075 18); --color-deep-2: oklch(37% 0.08 18); --color-on-deep: oklch(96% 0.015 80); --color-on-deep-2: oklch(84% 0.03 50);
-    --color-brass: oklch(82% 0.06 50); --color-brass-ink: oklch(76% 0.08 25);
-    --color-accent: oklch(76% 0.08 25); --color-accent-ink: oklch(20% 0.02 40); --color-focus: oklch(78% 0.09 25);
-    --color-mark: oklch(76% 0.08 25 / 0.2); --color-wrong: oklch(74% 0.12 40);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --color-paper: oklch(22% 0.018 50); --color-paper-2: oklch(26% 0.02 50); --color-paper-3: oklch(30% 0.022 50);
-  --color-ink: oklch(93% 0.02 80); --color-ink-2: oklch(86% 0.02 75); --color-muted: oklch(70% 0.025 65);
-  --color-rule: oklch(34% 0.022 50); --color-rule-2: oklch(48% 0.03 50);
-  --color-deep: oklch(30% 0.075 18); --color-deep-2: oklch(37% 0.08 18); --color-on-deep: oklch(96% 0.015 80); --color-on-deep-2: oklch(84% 0.03 50);
-  --color-brass: oklch(82% 0.06 50); --color-brass-ink: oklch(76% 0.08 25);
-  --color-accent: oklch(76% 0.08 25); --color-accent-ink: oklch(20% 0.02 40); --color-focus: oklch(78% 0.09 25);
-  --color-mark: oklch(76% 0.08 25 / 0.2); --color-wrong: oklch(74% 0.12 40);
-  color-scheme: dark;
-}
+/* One deliberate look: the sepia page stays sepia in dark mode too. */
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
