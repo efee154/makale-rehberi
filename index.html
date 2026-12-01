@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Makale Rehberi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Hallmark · shape: long document with a sticky chapter bar · genre: editorial · theme: custom, picked by the owner from previews (sepia page, wine bar, Literata over Hanken Grotesk labels) · job: try · draw: manual
+ * hero: settled, head and standfirst on the sepia page · nav: sticky wine chapter bar that jumps · footer: none, the search steps close the page · imagery: none, the product built (search box, result, table, message) · signature: the advisor's own mistakes in open sepia wells under a wine rule · sepia: N
+ * axes: light/serif-text/chromatic-wine · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: E, a reading guide runs long by nature; kept paragraphs short and broke each chapter with an example */
+
+/* Layout: one reading column of about 40rem on a sepia page; a wine chapter bar; each chapter opens under a wine rule with its numeral. */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem;
+  --text-display: clamp(2.6rem, 8vw + 0.5rem, 4.6rem); --text-section: clamp(2rem, 5vw + 0.6rem, 3rem); --text-title: 1.35rem; --text-lead: clamp(1.2rem, 1vw + 1rem, 1.45rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --measure: 40rem;
+  --color-paper: oklch(91.5% 0.032 78); --color-paper-2: oklch(87.5% 0.036 76); --color-paper-3: oklch(84% 0.038 74);
+  --color-ink: oklch(24% 0.03 45); --color-ink-2: oklch(32% 0.03 45); --color-muted: oklch(45% 0.03 50);
+  --color-rule: oklch(80% 0.035 70); --color-rule-2: oklch(68% 0.04 65);
+  --color-deep: oklch(30% 0.075 18); --color-deep-2: oklch(37% 0.08 18); --color-on-deep: oklch(96% 0.015 80); --color-on-deep-2: oklch(84% 0.03 50);
+  --color-brass: oklch(82% 0.06 50); --color-brass-ink: oklch(38% 0.10 18);
+  --color-accent: oklch(38% 0.10 18); --color-accent-ink: oklch(95% 0.02 80); --color-focus: oklch(45% 0.12 18);
+  --color-mark: oklch(38% 0.10 18 / 0.14);
+  --color-wrong: oklch(46% 0.14 40);
+  --font-display: "Literata", ui-serif, Georgia, serif; --font-body: "Literata", ui-serif, Georgia, serif; --font-ui: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --rule-hair: 1px; --rule-heavy: 3px;
+  --tracking-display: -0.015em; --display-weight: 600;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper: oklch(22% 0.018 50); --color-paper-2: oklch(26% 0.02 50); --color-paper-3: oklch(30% 0.022 50);
+    --color-ink: oklch(93% 0.02 80); --color-ink-2: oklch(86% 0.02 75); --color-muted: oklch(70% 0.025 65);
+    --color-rule: oklch(34% 0.022 50); --color-rule-2: oklch(48% 0.03 50);
+    --color-deep: oklch(30% 0.075 18); --color-deep-2: oklch(37% 0.08 18); --color-on-deep: oklch(96% 0.015 80); --color-on-deep-2: oklch(84% 0.03 50);
+    --color-brass: oklch(82% 0.06 50); --color-brass-ink: oklch(76% 0.08 25);
+    --color-accent: oklch(76% 0.08 25); --color-accent-ink: oklch(20% 0.02 40); --color-focus: oklch(78% 0.09 25);
+    --color-mark: oklch(76% 0.08 25 / 0.2); --color-wrong: oklch(74% 0.12 40);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --color-paper: oklch(22% 0.018 50); --color-paper-2: oklch(26% 0.02 50); --color-paper-3: oklch(30% 0.022 50);
+  --color-ink: oklch(93% 0.02 80); --color-ink-2: oklch(86% 0.02 75); --color-muted: oklch(70% 0.025 65);
+  --color-rule: oklch(34% 0.022 50); --color-rule-2: oklch(48% 0.03 50);
+  --color-deep: oklch(30% 0.075 18); --color-deep-2: oklch(37% 0.08 18); --color-on-deep: oklch(96% 0.015 80); --color-on-deep-2: oklch(84% 0.03 50);
+  --color-brass: oklch(82% 0.06 50); --color-brass-ink: oklch(76% 0.08 25);
+  --color-accent: oklch(76% 0.08 25); --color-accent-ink: oklch(20% 0.02 40); --color-focus: oklch(78% 0.09 25);
+  --color-mark: oklch(76% 0.08 25 / 0.2); --color-wrong: oklch(74% 0.12 40);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { background: var(--color-paper); scrollbar-color: var(--color-rule-2) var(--color-paper); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-mark); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); color: var(--color-ink); font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-variant-numeric: lining-nums tabular-nums; }
+h1 { font-size: var(--text-display); line-height: 0.95; }
+h2 { font-size: var(--text-section); line-height: 1; }
+h3 { font-size: var(--text-title); line-height: 1.2; font-weight: 600; }
+p { margin: 0; text-wrap: pretty; }
+b, strong { font-weight: 600; color: var(--color-ink); }
+a { color: inherit; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--color-accent); }
+svg { display: block; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; }
+.ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.label { font-family: var(--font-ui); font-weight: 500; font-size: var(--text-sm); line-height: 1.35; }
+.muted { color: var(--color-muted); }
+
+.wrap { width: 100%; max-width: var(--measure); margin-inline: auto; padding-left: max(var(--space-md), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-md), env(safe-area-inset-right, 0px)); }
+
+/* Sticky chapter bar on the deep green */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--color-deep); }
+.chapters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--color-deep); border-bottom: var(--rule-hair) solid var(--color-deep-2); }
+.chapters .wrap { display: flex; align-items: center; gap: var(--space-xs); }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
+.size { flex: none; display: flex; align-items: center; gap: var(--space-2xs); padding-left: var(--space-xs); border-left: var(--rule-hair) solid var(--color-deep-2); }
+.size button { min-width: 40px; min-height: 40px; display: grid; place-items: center; border: var(--rule-hair) solid var(--color-on-deep-2); background: none; color: var(--color-on-deep); cursor: pointer; font-family: var(--font-ui); font-weight: 600; line-height: 1; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.size button:hover { background: var(--color-deep-2); }
+.size button:active { background: var(--color-on-deep); color: var(--color-deep); }
+.size button:disabled { opacity: 0.4; cursor: default; }
+.size .sm { font-size: 0.8rem; } .size .lg { font-size: 1.1rem; }
+.chapters ol::-webkit-scrollbar { display: none; }
+.chapters a { display: flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-sm); white-space: nowrap; text-decoration: none; color: var(--color-on-deep-2); border-bottom: 3px solid transparent; font-family: var(--font-ui); font-weight: 500; font-size: var(--text-sm); transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.chapters a span { color: var(--color-brass); font-variant-numeric: lining-nums tabular-nums; }
+.chapters a:hover { color: var(--color-on-deep); }
+.chapters a:active { color: var(--color-on-deep); }
+.chapters a[aria-current="true"] { color: var(--color-on-deep); border-bottom-color: var(--color-brass); }
+
+/* Opening */
+.opening .wrap { padding-block: var(--space-2xl) var(--space-xl); display: grid; gap: var(--space-lg); }
+.opening .topic { display: grid; gap: var(--space-2xs); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-accent); }
+.opening .topic .cap { color: var(--color-muted); font-family: var(--font-ui); font-weight: 500; font-size: var(--text-sm); }
+.opening .topic p:last-child { color: var(--color-ink); font-size: var(--text-lg); line-height: 1.35; }
+.standfirst { color: var(--color-on-deep); }
+.opening .topic { display: grid; gap: var(--space-2xs); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-brass); }
+.opening .topic .cap { color: var(--color-brass); font-family: var(--font-ui); font-weight: 500; font-size: var(--text-sm); }
+.opening .topic p:last-child { color: var(--color-on-deep); font-size: var(--text-lg); line-height: 1.35; }
+.standfirst { font-family: var(--font-body); font-size: var(--text-lead); line-height: 1.35; color: var(--color-ink); }
+.prose { display: grid; gap: var(--space-md); }
+
+/* Chapters */
+.chapter { padding-block: var(--space-2xl) var(--space-lg); scroll-margin-top: 52px; }
+.chapter > .wrap { display: grid; gap: var(--space-lg); }
+.opens { border-top: var(--rule-heavy) solid var(--color-accent); padding-top: var(--space-md); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: end; }
+.opens .no { font-family: var(--font-display); font-weight: 600; font-size: clamp(3rem, 10vw, 4.4rem); line-height: 0.85; color: var(--color-brass-ink); font-variant-numeric: lining-nums; }
+
+/* Lists */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; border-top: var(--rule-hair) solid var(--color-rule-2); counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.steps li::before { content: counter(s); font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.1; color: var(--color-brass-ink); }
+.steps b { display: block; }
+
+/* Example wells */
+.well { background: var(--color-paper-2); border-top: 2px solid var(--color-accent); padding: var(--space-md); display: grid; gap: var(--space-sm); min-width: 0; }
+.well .cap { font-family: var(--font-ui); font-weight: 500; font-size: var(--text-xs); color: var(--color-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.chip { padding: var(--space-2xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); font-family: var(--font-ui); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); background: var(--color-paper); }
+.searchbox { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm); border: var(--rule-hair) solid var(--color-ink); background: var(--color-paper); font-family: var(--font-ui); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); overflow-wrap: anywhere; min-width: 0; }
+.searchbox > span { min-width: 0; }
+.result { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); line-height: 1.45; }
+.result .t { font-weight: 600; font-size: var(--text-md); color: var(--color-ink); line-height: 1.35; }
+.result .m { color: var(--color-muted); }
+.result .row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.mk { background: var(--color-mark); padding-inline: var(--space-3xs); }
+.mk sup, .legend sup { font-family: var(--font-display); font-weight: 600; font-size: 0.7em; color: var(--color-brass-ink); margin-left: 1px; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); font-size: var(--text-sm); }
+.legend sup { font-size: 0.85em; margin-right: var(--space-2xs); }
+
+/* Mock table */
+.tablebox { overflow-x: auto; min-width: 0; }
+.mock-table { border-collapse: collapse; width: 100%; min-width: 30rem; font-family: var(--font-ui); font-size: var(--text-sm); }
+.mock-table th { text-align: left; font-weight: 500; color: var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule-2); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; }
+.mock-table td { border-bottom: var(--rule-hair) solid var(--color-rule); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; color: var(--color-muted); }
+.cite { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 var(--space-2xs); background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-ui); font-weight: 600; font-size: var(--text-xs); }
+
+.prompt { display: grid; gap: var(--space-sm); }
+.prompt .for { font-family: var(--font-ui); font-weight: 500; font-size: var(--text-xs); color: var(--color-muted); }
+.prompt p:not(.for) { color: var(--color-ink); }
+.copy { justify-self: start; }
+
+.msg ol { margin: 0; padding-left: 1.3em; display: grid; gap: var(--space-2xs); }
+.msg .lnk { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-brass-ink); text-underline-offset: 0.2em; }
+
+/* Signature: mistake well */
+.oops { background: var(--color-paper-2); color: var(--color-ink-2); padding: var(--space-lg) var(--space-md); display: grid; gap: var(--space-sm); border-top: 2px solid var(--color-accent); }
+.oops h3 { color: var(--color-ink); }
+.oops .rule { border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: var(--space-sm); color: var(--color-ink); font-weight: 600; }
+.oops .rule b { color: var(--color-ink); }
+
+/* Quiz */
+.quiz { display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.opts { display: grid; }
+.opt { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-sm); align-items: start; text-align: left; cursor: pointer; padding: var(--space-sm) 0; border: 0; border-bottom: var(--rule-hair) solid var(--color-rule); background: none; color: var(--color-ink-2); font-size: var(--text-md); line-height: 1.45; transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+.opt:first-child { border-top: var(--rule-hair) solid var(--color-rule); }
+.opt .l { width: 26px; height: 26px; display: grid; place-items: center; border: var(--rule-hair) solid var(--color-ink); font-family: var(--font-ui); font-weight: 600; font-size: var(--text-sm); color: var(--color-ink); }
+.opt:hover { color: var(--color-ink); }
+.opt:active { background: var(--color-paper-2); }
+.opt[data-state="right"] { color: var(--color-ink); }
+.opt[data-state="right"] .l { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.opt[data-state="wrong"] { color: var(--color-muted); text-decoration: line-through; text-decoration-color: var(--color-wrong); }
+.opt[data-state="wrong"] .l { border-color: var(--color-wrong); color: var(--color-wrong); }
+.opt:disabled { cursor: default; }
+.feedback { min-height: 1.6em; }
+.feedback.ok { color: var(--color-ink); }
+.feedback.no { color: var(--color-wrong); }
+.answer { display: none; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-ink); border-radius: 0; background: none; color: var(--color-ink); cursor: pointer; font-family: var(--font-ui); font-weight: 500; font-size: var(--text-sm); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-deep); border-color: var(--color-deep); color: var(--color-on-deep); }
+.btn:active { background: var(--color-deep-2); color: var(--color-on-deep); }
+
+/* Closing */
+.closing { background: var(--color-paper-2); color: var(--color-ink-2); margin-top: var(--space-2xl); border-top: var(--rule-heavy) solid var(--color-accent); }
+.closing .wrap { padding-block: var(--space-2xl) var(--space-3xl); display: grid; gap: var(--space-lg); }
+.closing .meet { display: grid; gap: var(--space-xs); padding-bottom: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.closing .when { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 5.5vw, 2.3rem); line-height: 1.05; color: var(--color-accent); }
+.scan { list-style: none; margin: 0; padding: 0; counter-reset: r; border-top: var(--rule-hair) solid var(--color-accent); }
+.scan li { counter-increment: r; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule-2); color: var(--color-ink); }
+.scan li::before { content: counter(r); font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.1; color: var(--color-accent); }
+.scan small { display: block; color: var(--color-muted); font-size: var(--text-sm); }
+.closing .score { color: var(--color-muted); }
+
+.only-print { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@page { size: A5; margin: 14mm 12mm 16mm; }
+@media print {
+  html, body { background: var(--color-paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 10.5pt; }
+  .chapters, .no-print { display: none !important; }
+  .only-print { display: block; }
+  .wrap { max-width: none; padding-left: 0; padding-right: 0; }
+  .opening .wrap, .closing .wrap { padding: 10mm 8mm; }
+  .chapter { padding-block: 0; break-before: page; }
+  .closing { break-before: page; margin-top: 0; }
+  .oops, .well, .quiz, .steps li, .scan li { break-inside: avoid; }
+  .feedback { display: none; }
+  .answer { display: block; color: var(--color-ink); }
+  .opt[data-answer="1"] .l { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+}
+</style>
+</head>
+<body>
+<nav class="chapters" aria-label="Bölümler">
+  <div class="wrap">
+    <ol>
+      <li><a href="#bul" data-ch="bul"><span>1</span>Bul</a></li>
+      <li><a href="#ayikla" data-ch="ayikla"><span>2</span>Ayıkla</a></li>
+      <li><a href="#oku" data-ch="oku"><span>3</span>Oku</a></li>
+      <li><a href="#yapay-zeka" data-ch="yapay-zeka"><span>4</span>Yapay zekâ</a></li>
+      <li><a href="#paylas" data-ch="paylas"><span>5</span>Paylaş</a></li>
+      <li><a href="#adimlar" data-ch="adimlar">Adımlar</a></li>
+    </ol>
+    <div class="size no-print" role="group" aria-label="Yazı boyutu">
+      <button type="button" class="sm" id="sizeDown" aria-label="Yazıyı küçült">A−</button>
+      <button type="button" class="lg" id="sizeUp" aria-label="Yazıyı büyüt">A+</button>
+    </div>
+  </div>
+</nav>
+
+<header class="opening">
+  <div class="wrap">
+    <h1>Makale nasıl bulunur, nasıl okunur</h1>
+    <p class="standfirst">Konunu Google Scholar’a yazdığında binlerce sonuç çıkar. Bu rehber, o sonuçların içinden projene yarayan birkaç makaleyi nasıl bulacağını ve onları nasıl okuyacağını anlatıyor.</p>
+    <div class="prose">
+      <p>Rehber beş bölümden oluşuyor: bulmak, ayıklamak, okumak, yapay zekâyı kullanmak ve grupla paylaşmak. Üstteki çubuktan istediğin bölüme geçebilirsin.</p>
+      <p>Buradaki kuralları kendi hatalarımdan çıkardım. Çerçeveli kutularda ne yaptığımı ve neden işe yaramadığını anlattım.</p>
+    </div>
+    <div class="topic">
+      <p class="cap" id="topicCap">Örneklerdeki konu</p>
+      <p data-g="tr">Bakterilerde antibiyotik direnci</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1 Bul -->
+  <section class="chapter" id="bul" data-ch="bul">
+    <div class="wrap">
+      <div class="opens"><span class="no" aria-hidden="true">1</span><h2>Bul</h2></div>
+      <p class="standfirst">Doğru makaleyi bulmak, okumanın yarısıdır.</p>
+      <div class="prose">
+        <p><b>Önce şartname.</b> Aramaya başlamadan Teknofest şartnamesindeki değerlendirme ölçütlerini oku. Jüri neye puan veriyorsa, aradığın makale de ona cevap veren makaledir.</p>
+        <p><b>Sonra İngilizce terimler.</b> Makalelerin neredeyse hepsi İngilizce. Konunu üç dört İngilizce terime çevir. Bilmiyorsan Gemini’ye sor: “Bu konu İngilizce literatürde hangi terimlerle geçiyor?”</p>
+      </div>
+      <div class="well">
+        <p class="cap">Konu</p>
+        <p data-g="tr" style="color: var(--color-ink)">Bakterilerde antibiyotik direnci</p>
+        <div class="chips" data-g="terms"><span class="chip">antibiotic resistance</span><span class="chip">resistance mechanisms</span><span class="chip">efflux pump</span><span class="chip">Escherichia coli</span></div>
+      </div>
+      <p>Bu terimlerle Google Scholar’da (scholar.google.com) ya da PubMed’de (pubmed.ncbi.nlm.nih.gov) ara. Arama kutusuna şöyle yazılır:</p>
+      <div class="well">
+        <div class="searchbox"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span data-g="query">"antibiotic resistance" "efflux pump" review</span></div>
+      </div>
+      <ol class="steps">
+        <li><span><b>Tırnak işareti</b> İçindeki kelimeleri yan yana arar. Tırnaksız yazarsan ayrı ayrı geçen makaleler de gelir.</span></li>
+        <li><span><b>review</b> İlk makalen bir derleme olsun. Derleme, alandaki çalışmaları tek yerde özetler ve sana okuyacağın sonraki makaleleri gösterir.</span></li>
+        <li><span><b>Yıl filtresi</b> Scholar’ın sol tarafından son on yılı seç. Eski makaleler yanlış değildir ama alan ilerlemiş olabilir.</span></li>
+      </ol>
+      <div class="oops">
+        <h3>Beklediğim cevabı soruya yazdım</h3>
+        <p>Bir konuda henüz çalışılmamış bir açık arıyordum ve aklımda bir cevap vardı. Arama aracına sorumu yazarken o cevabın adını da soruya koydum.</p>
+        <p>Araç, o kelimenin geçtiği makaleleri buldu ve getirdi. Ben bunu “demek ki tahminim doğru” diye okudum. Oysa araç yeni bir şey göstermemişti; yalnızca benim yazdığım kelimeyi aramıştı.</p>
+        <p class="rule"><b>Kural</b> Soruna beklediğin cevabı yazma. Neye ihtiyacın olduğunu yaz, cevabı makaleler versin.</p>
+      </div>
+      <div class="quiz" data-quiz="1">
+        <h3>Gemini’ye hangisini sormak daha doğru?</h3>
+        <div class="opts">
+          <button class="opt" type="button" data-answer="0"><span class="l">A</span><span data-g="badQ">Efflux pompalarının antibiyotik direncinin asıl sebebi olduğunu kanıtlayan makaleleri bul.</span></button>
+          <button class="opt" type="button" data-answer="1"><span class="l">B</span><span data-g="goodQ">Bakterilerde antibiyotik direncine hangi mekanizmalar yol açıyor, hangileri çalışılmış?</span></button>
+        </div>
+        <p class="feedback" aria-live="polite" data-ok="Doğru. B cevabı önceden söylemiyor; ne bulunduysa onu getirir." data-no="A sonucu baştan söylüyor, araç da sana onu onaylayan makaleleri getirir."></p>
+        <p class="answer">Cevap: B. A sonucu baştan söylüyor, araç da onu onaylayan makaleleri getirir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Ayıkla -->
+  <section class="chapter" id="ayikla" data-ch="ayikla">
+    <div class="wrap">
+      <div class="opens"><span class="no" aria-hidden="true">2</span><h2>Ayıkla</h2></div>
+      <p class="standfirst">Arama yüzlerce sonuç verir. Hepsi okunmaz; her birine yarım dakika bakılır ve elenir.</p>
+      <ol class="steps">
+        <li><span><b>Başlık</b> Konuna değiyor mu?</span></li>
+        <li><span><b>Özet</b> Ne sormuşlar, ne bulmuşlar? Özet konuna değmiyorsa makalenin gövdesi de değmez.</span></li>
+        <li><span><b>Bir şekil</b> Ana sonucu gösteren grafiğe bak. Şekil başlığı çoğu zaman makalenin özünü tek cümlede verir.</span></li>
+      </ol>
+      <p>Sonra tek karar ver: projeme yarar mı? Evet, belki ya da hayır. “Hayır” demek zaman kaybı değildir, okuyacağın makaleye yer açar.</p>
+      <p>Scholar’daki her sonuçta dört şeye bak:</p>
+      <div class="well">
+        <p class="cap">Örnek görünüm, gerçek bir makale değil</p>
+        <div class="result">
+          <span class="t"><span class="mk">Review<sup>1</sup></span>: Makalenin başlığı burada yer alır</span>
+          <span class="m">A. Yazar, B. Yazar, <span class="mk">2022<sup>2</sup></span>, Dergi Adı</span>
+          <span class="row"><span class="mk">Alıntılanma sayısı<sup>3</sup></span><span class="mk">[PDF]<sup>4</sup></span></span>
+        </div>
+      </div>
+      <ul class="legend">
+        <li><sup>1</sup>Derleme mi, araştırma makalesi mi? İlk okuman için derleme seç.</li>
+        <li><sup>2</sup>Yıl. Çok eskiyse aynı konuda daha yenisini ara.</li>
+        <li><sup>3</sup>Alıntılanma. Başka araştırmacılar bu makaleyi kullanmış mı?</li>
+        <li><sup>4</sup>[PDF]. Tam metne buradan ulaşırsın. Yoksa üniversite kütüphanesinden dene.</li>
+      </ul>
+      <div class="oops">
+        <h3>Her şeyi tarttım, hiçbirini seçemedim</h3>
+        <p>Bir başvuru için aklıma gelen fikirleri tek tek değerlendirdim. Hepsinin bir artısı vardı, bu yüzden hiçbirini eleyemedim ve karar vermem uzadı. Programın değerlendirme ölçütlerini de en sona bırakmıştım.</p>
+        <p>Sonunda her fikre tek bir soru sordum: Bunu bilmek ne sağlar? Tek cümleyle cevap veremediğim fikirleri eledim ve karar birden kolaylaştı.</p>
+        <p class="rule"><b>Kural</b> Okuduğun her makaleye aynı soruyu sor. Tek cümleyle cevaplayamıyorsan, ilginç olsa bile bizim işimiz değil.</p>
+      </div>
+      <div class="quiz" data-quiz="2">
+        <h3>Özeti okudun, konuna değmiyor gibi. Ne yaparsın?</h3>
+        <div class="opts">
+          <button class="opt" type="button" data-answer="1"><span class="l">A</span><span>Bırakırım, sıradaki sonuca geçerim.</span></button>
+          <button class="opt" type="button" data-answer="0"><span class="l">B</span><span>Sonuna kadar okurum, belki bir yerde işe yarar.</span></button>
+        </div>
+        <p class="feedback" aria-live="polite" data-ok="Doğru. Özet konuna değmiyorsa gövde de değmez. Elemek de işin parçası." data-no="Bu yolla bir makaleye bir saat verirsin ve eline bir şey geçmeyebilir."></p>
+        <p class="answer">Cevap: A. Özet konuna değmiyorsa gövde de değmez.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Oku -->
+  <section class="chapter" id="oku" data-ch="oku">
+    <div class="wrap">
+      <div class="opens"><span class="no" aria-hidden="true">3</span><h2>Oku</h2></div>
+      <p class="standfirst">Seçtiğin makaleyi üç geçişte oku. Her geçişte daha az yere, daha dikkatli bakarsın.</p>
+      <ol class="steps">
+        <li><span><b>Özet ve şekiller</b> Özeti oku, sonra şekilleri başlıklarıyla birlikte gez. Makalenin hikâyesi büyük ölçüde şekillerdedir.</span></li>
+        <li><span><b>Girişin son paragrafı ve sonuç</b> Girişin son paragrafı makalenin sorusunu söyler; sonuç bölümü cevabını. İkisini yan yana koy.</span></li>
+        <li><span><b>Yöntem, gerektiği kadar</b> Kaç örnek alınmış, neyle ölçülmüş? Yalnızca merak ettiğin ya da projene lazım olan kısmı oku.</span></li>
+      </ol>
+      <p>Okurken bir sorunun cevabını arıyorsan, makalenin hangi bölümüne gideceğini bil:</p>
+      <div class="well">
+        <p class="cap">Soru</p>
+        <p data-g="whereQ" style="color: var(--color-ink); font-weight: 600">Direnç hangi mekanizmayla ortaya çıkmış?</p>
+        <p class="cap">Bakacağın yer</p>
+        <p data-g="whereA">Sonuçlar ve Tartışma (Results, Discussion): mekanizmayı gösteren deneyler ve yazarların yorumu.</p>
+      </div>
+      <p>Bilmediğin kelimeleri bir kenara yaz, okumayı kesme. Sonra hepsini toplu olarak Gemini’ye ya da ders kitabına sorarsın.</p>
+      <div class="oops">
+        <h3>Başka bir makalenin sayısını not aldım</h3>
+        <p>Bir makalenin giriş bölümünde çarpıcı bir sayı gördüm ve onu o makalenin bulgusu sanıp not aldım.</p>
+        <p>Sonra cümleye tekrar baktım: sonunda köşeli parantez içinde bir kaynak numarası vardı. Makale o sayıyı kendisi ölçmemiş, başka bir çalışmadan aktarmıştı. Asıl ölçüm, nasıl yapıldığıyla birlikte o diğer makaledeydi.</p>
+        <p class="rule"><b>Kural</b> Giriş bölümündeki sayıların çoğu başka makalelerden aktarılır. Sayının yanında [12] gibi bir numara varsa, asıl kaynağa git.</p>
+      </div>
+      <div class="quiz" data-quiz="3">
+        <h3>Girişte şu cümle var: “Bu yöntemin başarısı yüzde 90’dır [12].” Bu sayı kimin?</h3>
+        <div class="opts">
+          <button class="opt" type="button" data-answer="0"><span class="l">A</span><span>Okuduğum makalenin kendi bulgusu.</span></button>
+          <button class="opt" type="button" data-answer="1"><span class="l">B</span><span>12 numaralı kaynağın bulgusu.</span></button>
+        </div>
+        <p class="feedback" aria-live="polite" data-ok="Doğru. Köşeli parantez başka bir makaleyi gösterir. Sayıyı kullanacaksan 12 numaraya git." data-no="Köşeli parantezdeki numara başka bir makaleyi gösterir."></p>
+        <p class="answer">Cevap: B. Köşeli parantez başka bir makaleyi gösterir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Yapay zekâ -->
+  <section class="chapter" id="yapay-zeka" data-ch="yapay-zeka">
+    <div class="wrap">
+      <div class="opens"><span class="no" aria-hidden="true">4</span><h2>Yapay zekâ</h2></div>
+      <p class="standfirst">Tek makale için Gemini, çok makale için NotebookLM. İkisi de okumanı hızlandırır, okumanın yerini tutmaz.</p>
+
+      <h3>Tek makale: Gemini</h3>
+      <p>Makalenin PDF’ini Gemini’ye yükle ve sor. Anlamadığın bir paragrafı açmak, bir terimi sormak, makalenin iskeletini çıkarmak için iyidir.</p>
+      <div class="well prompt">
+        <p class="for">Makalenin iskeleti için</p>
+        <p>Bu makalenin araştırma sorusu, yöntemi, örnek sayısı, ana bulgusu ve sınırlılıkları ne? Her cevabın yanına makalenin hangi bölümünden aldığını yaz. Makalede olmayan bir şeyi tahmin etme, “makalede yok” de.</p>
+        <button class="btn copy no-print" type="button" data-copy><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Kopyala</span></button>
+      </div>
+      <div class="well prompt">
+        <p class="for">Anlamadığın bir paragraf için</p>
+        <p>Bu paragrafı konuya yeni başlayan birine anlat. Geçen her teknik terimi ilk kullandığın yerde kısaca tanımla. Sonunda paragrafın ana fikrini tek cümleyle söyle. Paragraf:</p>
+        <button class="btn copy no-print" type="button" data-copy><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Kopyala</span></button>
+      </div>
+
+      <h3>Çok makale: NotebookLM</h3>
+      <div class="prose">
+        <p>NotebookLM’e (notebooklm.google.com) tek makale atılmaz. Bir konuda 15-20, bazen 30 makale biriktiğinde hepsini aynı not defterine yüklersin. Cevaplar yalnızca senin yüklediğin makalelerden gelir ve her cümlenin yanında hangi makaleden geldiğini gösteren bir numara olur.</p>
+        <p>İki iş için çok iyidir:</p>
+      </div>
+      <ol class="steps">
+        <li><span><b>Nerede okumuştum?</b> Çok makale okudun, aklında bir bilgi kaldı ama hangi makalede olduğunu hatırlamıyorsun. NotebookLM’e sorarsın, seni o makaledeki cümleye götürür.</span></li>
+        <li><span><b>Hepsini yan yana koy.</b> Aynı işi yapan birçok seçenek varsa, makalelerdeki bütün seçenekleri özellikleriyle bir tabloya döktürürsün. Seçimini tablodan, gerekçesiyle yaparsın.</span></li>
+      </ol>
+      <p>İkinci iş bir projenin en kritik kararlarını kolaylaştırır. Diyelim ki projende kullanacağın bir şeyi seçmen gerekiyor ve makalelerde onlarca aday var. Tek tek okuyup aklında tutmak yerine şunu sorarsın:</p>
+      <div class="well prompt">
+        <p class="for">NotebookLM’de karşılaştırma tablosu için</p>
+        <p data-g="synth">Bu makalelerde incelenen tüm direnç mekanizmalarını tablo olarak listele. Sütunlar: mekanizma, bakteri türü, hangi antibiyotiğe karşı, nasıl gösterildiği. Her satırın hangi makaleden geldiğini yaz. Makalelerde olmayan bilgi için hücreyi boş bırak.</p>
+        <button class="btn copy no-print" type="button" data-copy><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Kopyala</span></button>
+      </div>
+      <div class="well">
+        <p class="cap">Çıkacak tablonun biçimi</p>
+        <div class="tablebox">
+          <table class="mock-table">
+            <thead><tr data-g="cols"><th>Mekanizma</th><th>Bakteri türü</th><th>Antibiyotik</th><th>Nasıl gösterilmiş</th><th>Kaynak</th></tr></thead>
+            <tbody>
+              <tr><td>…</td><td>…</td><td>…</td><td>…</td><td><span class="cite">1</span></td></tr>
+              <tr><td>…</td><td>…</td><td>…</td><td>…</td><td><span class="cite">4</span></td></tr>
+              <tr><td>…</td><td>…</td><td>…</td><td>…</td><td><span class="cite">7</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p>Tablodaki numaraya dokun, NotebookLM seni makaledeki cümleye götürür. Seçeceğin satırın bilgisini kendi gözünle orada gör. Yolda dinlemek istersen Sesli Özet düğmesi yüklediğin makaleleri sohbet biçiminde anlatır.</p>
+
+      <div class="oops">
+        <h3>Kararı Gemini’ye bıraktım</h3>
+        <p>Bir proje başvurusu için şartnameyi Gemini’ye verdim ve onunla bir hafta boyunca proje yazdım. Metin akıcıydı, kendinden emin görünüyordu.</p>
+        <p>Ama proje şartnamenin temel koşuluna uymuyordu. Gemini bunu söylemedi, ben de metnin akıcılığına güvenip kontrol etmedim.</p>
+        <p class="rule"><b>Kural</b> Yapay zekâ açıklar, özetler, tabloya döker. Bir şeyin kurala uyup uymadığına ve hangi seçeneğin seçileceğine sen karar verirsin.</p>
+      </div>
+      <div class="oops">
+        <h3>Var olmayan üç makale</h3>
+        <p>Bir yapay zekâ sohbeti bana üç makale önerdi. Yazar adları, yılları, dergileri yerli yerindeydi. Google Scholar’da aradım, üçünü de bulamadım.</p>
+        <p>Yapay zekâ, gerçek bir makaleye benzeyen ama var olmayan künyeler üretebilir. Düzgün görünmesi, var olduğunu göstermez. NotebookLM’in yalnızca senin yüklediğin makalelerden cevap vermesi bu yüzden değerlidir.</p>
+        <p class="rule"><b>Kural</b> Yapay zekânın önerdiği her kaynağı Google Scholar’da ara. Bulamıyorsan kullanma.</p>
+      </div>
+      <div class="quiz" data-quiz="4">
+        <h3>Elinde konuyla ilgili 20 makale var ve hepsindeki yöntemleri karşılaştırmak istiyorsun. Nereye yüklersin?</h3>
+        <div class="opts">
+          <button class="opt" type="button" data-answer="0"><span class="l">A</span><span>Her birini tek tek Gemini’ye atar, cevapları kendim birleştiririm.</span></button>
+          <button class="opt" type="button" data-answer="1"><span class="l">B</span><span>Hepsini bir NotebookLM not defterine yükler, karşılaştırma tablosu isterim.</span></button>
+        </div>
+        <p class="feedback" aria-live="polite" data-ok="Doğru. NotebookLM 20 makaleyi birlikte okur ve her satırın kaynağını gösterir." data-no="Olur ama çok uzun sürer ve kaynakları karışır. Çok makale NotebookLM’in işi."></p>
+        <p class="answer">Cevap: B. Çok makale NotebookLM’in işi; her satırın kaynağını gösterir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Paylaş -->
+  <section class="chapter" id="paylas" data-ch="paylas">
+    <div class="wrap">
+      <div class="opens"><span class="no" aria-hidden="true">5</span><h2>Paylaş</h2></div>
+      <p class="standfirst">Okuduğun makale gruba girdiğinde takımın işi olur.</p>
+      <p>Makaleyi gruba atarken yalnızca bağlantıyı gönderme. Altına üç satır yaz:</p>
+      <div class="well msg">
+        <p class="cap">Gruba atılacak mesajın biçimi</p>
+        <span class="lnk">Makalenin bağlantısı</span>
+        <ol>
+          <li><b>Ne buldular:</b> tek cümle.</li>
+          <li><b>Bize ne katar:</b> projemizin hangi kısmına yarar.</li>
+          <li><b>Aklımda kalan soru:</b> anlamadığım ya da merak ettiğim şey.</li>
+        </ol>
+      </div>
+      <p>Üçüncü satır en değerlisi. Takım arkadaşın o soruya cevap verirken ikiniz de makaleyi bir kez daha düşünürsünüz. Böylece bir kişinin okuduğu makale bütün grubun bildiği makale olur.</p>
+    </div>
+  </section>
+
+  <!-- Kapanış -->
+  <section class="closing chapter" id="adimlar" data-ch="adimlar">
+    <div class="wrap">
+      <div class="meet">
+        <p class="when">12 Aralık Cumartesi, 10:00</p>
+        <p>Toplantıda projelerimizin nerede olduğunu ve hangi makalelerde ilerlediğimizi birlikte konuşacağız. Bu rehberdeki adımlara orada birlikte de bakabiliriz.</p>
+      </div>
+      <h2>Tarama adımları</h2>
+      <ol class="scan">
+        <li><span>Şartnameyi bul, değerlendirme ölçütlerini oku.<small>Jüri neye puan veriyor, onu bil.</small></span></li>
+        <li><span>Konunu 3-4 İngilizce terime çevir.<small>Bilmediğin terimi Gemini’ye sor.</small></span></li>
+        <li><span>Google Scholar ya da PubMed’de ara.<small>Tırnak işareti kullan, bir derleme makaleyle başla.</small></span></li>
+        <li><span>Sonuçları ele.<small>Başlık, özet, bir şekil; sonra “projeme yarar mı?”</small></span></li>
+        <li><span>Seçtiğin makaleyi üç geçişte oku.<small>Özet ve şekiller, giriş sonu ve sonuç, gerekirse yöntem.</small></span></li>
+        <li><span>Tek makaleyi Gemini’ye, çok makaleyi NotebookLM’e yükle.<small>Gelen her bilgiyi makaledeki cümlesinden kontrol et.</small></span></li>
+        <li><span>Gruba üç satırla paylaş.<small>Ne buldular, bize ne katar, aklımda kalan soru.</small></span></li>
+      </ol>
+      <p class="score no-print" id="score" aria-live="polite"></p>
+      <p>Takıldığın bir yer olursa bana yaz.</p>
+    </div>
+  </section>
+
+  <section class="chapter only-print" aria-label="Arama terimleri">
+    <div class="wrap" id="printTerms">
+      <div class="opens"><h2>Arama terimleri</h2></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const GROUPS = {
+    "g34": { tr: "Gen ifadesi, protein ve metabolit verisini birleştirerek hastalık mekanizmalarını çok katmanlı inceleme",
+      terms: ["multi-omics integration", "transcriptomics", "proteomics", "metabolomics"],
+      query: '"multi-omics integration" "disease mechanism" review',
+      badQ: "Çoklu omik analizin hastalık mekanizmasını kesin açıkladığını gösteren makaleleri bul.",
+      goodQ: "Gen, protein ve metabolit verisi birlikte nasıl analiz edilmiş, hangi yöntemler kullanılmış?",
+      whereQ: "Hangi veri setlerini birleştirmişler, nasıl?",
+      whereA: "Yöntem (Methods): veri kaynakları ve analiz adımları. Çoğu zaman bir akış şemasıyla gösterilir.",
+      synth: "Bu makalelerde birden çok omik veriyi birleştirmek için kullanılan tüm yöntemleri tablo olarak listele. Sütunlar: yöntem, birleştirdiği veri türleri, denendiği hastalık, kullanılan yazılım ya da araç. Her satırın hangi makaleden geldiğini yaz. Makalelerde olmayan bilgi için hücreyi boş bırak.",
+      cols: ["Yöntem", "Veri türleri", "Hastalık", "Yazılım", "Kaynak"] },
+    "g10": { tr: "Diş ve diş eti hastalıklarının erken teşhisi için tükürük temelli biyobelirteçler",
+      terms: ["salivary biomarkers", "periodontitis", "dental caries", "diagnostic accuracy"],
+      query: '"salivary biomarkers" periodontitis "diagnostic accuracy" review',
+      badQ: "Tükürükteki MMP-8’in periodontitisi kesin teşhis ettiğini kanıtlayan makaleleri bul.",
+      goodQ: "Tükürükte diş eti hastalığını erken gösterebilecek hangi moleküller araştırılmış?",
+      whereQ: "Biyobelirteç hastayı sağlıklıdan ne kadar iyi ayırıyor?",
+      whereA: "Sonuçlar (Results): duyarlılık, özgüllük ve AUC değerleri. Çoğu zaman bir tabloda ya da ROC eğrisinde.",
+      synth: "Bu makalelerde incelenen tüm tükürük biyobelirteçlerini tablo olarak listele. Sütunlar: biyobelirteç, hangi hastalık için, hasta sayısı, duyarlılık ve özgüllük, ölçüm yöntemi. Her satırın hangi makaleden geldiğini yaz. Makalelerde olmayan bilgi için hücreyi boş bırak.",
+      cols: ["Biyobelirteç", "Hastalık", "Hasta sayısı", "Duyarlılık / özgüllük", "Kaynak"] },
+    "g42": { tr: "Nörolojik hastalık modellerinde birden çok biyobelirtecin birlikte değerlendirilmesi",
+      terms: ["biomarker panel", "neurodegenerative disease", "animal model", "discriminative accuracy"],
+      query: '"biomarker panel" neurodegeneration "animal model"',
+      badQ: "Biyobelirteç panelinin tek belirteçten her zaman daha iyi olduğunu gösteren makaleleri bul.",
+      goodQ: "Nörolojik hastalık modellerinde hangi biyobelirteçler birlikte ölçülmüş, neyi ayırt etmişler?",
+      whereQ: "Panel, tek belirteçten daha iyi ayırdı mı?",
+      whereA: "Sonuçlar (Results): karşılaştırma şekilleri ve ROC eğrileri. Şekil başlığı neyin neyle karşılaştırıldığını söyler.",
+      synth: "Bu makalelerde nörolojik hastalık modellerinde ölçülen tüm biyobelirteçleri tablo olarak listele. Sütunlar: biyobelirteç, hastalık modeli, ölçüldüğü doku ya da sıvı, tek başına mı panelde mi kullanıldığı, ayırt etme başarısı. Her satırın hangi makaleden geldiğini yaz. Makalelerde olmayan bilgi için hücreyi boş bırak.",
+      cols: ["Biyobelirteç", "Model", "Doku / sıvı", "Ayırt etme", "Kaynak"] },
+    "halofit": { tr: "Halofit kaynaklı V-PPase genlerinin pamuğa aktarımıyla tuz toleransı ve azot verimliliği",
+      terms: ["halophyte", "vacuolar H+-pyrophosphatase", "transgenic cotton", "salt tolerance"],
+      query: '"H+-pyrophosphatase" "transgenic cotton" "salt tolerance"',
+      badQ: "V-PPase aktarılan pamuğun hem tuza hem azot eksikliğine dayanıklı olduğunu kanıtlayan makaleleri bul.",
+      goodQ: "Pamukta tuz toleransını artırmak için hangi genler aktarılmış, sonuç ne olmuş?",
+      whereQ: "Transgenik bitki tuzlu ortamda kontrol bitkisinden ne kadar iyi?",
+      whereA: "Sonuçlar (Results): biyokütle ve verim şekilleri, transgenik ile kontrol yan yana.",
+      synth: "Bu makalelerde bitkilere aktarılan tüm H+-pirofosfataz (V-PPase) genlerini tablo olarak listele. Sütunlar: genin alındığı tür, aktarıldığı bitki, tuz toleransı sonucu, azot ya da verimle ilgili bulgu. Her satırın hangi makaleden geldiğini yaz. Makalelerde olmayan bilgi için hücreyi boş bırak.",
+      cols: ["Gen kaynağı", "Aktarılan bitki", "Tuz toleransı", "Azot / verim", "Kaynak"] },
+    "g35": { tr: "Ekstremofillerde kuruma, oksidatif stres ve radyasyon toleransının moleküler mekanizmaları",
+      terms: ["extremophiles", "desiccation tolerance", "oxidative stress", "radiation resistance"],
+      query: 'extremophiles "desiccation tolerance" "radiation resistance" review',
+      badQ: "Deinococcus proteinlerinin cilt kremi olarak işe yaradığını kanıtlayan makaleleri bul.",
+      goodQ: "Kurumaya ve radyasyona dayanıklı canlılar hücrelerini hangi moleküllerle koruyor?",
+      whereQ: "Korumayı hangi molekül sağlıyor?",
+      whereA: "Sonuçlar ve Tartışma (Discussion): mekanizmayı gösteren şekil ve yazarların yorumu.",
+      synth: "Bu makalelerde ekstremofillerde kurumaya, oksidatif strese ve radyasyona karşı tanımlanan tüm koruyucu molekülleri tablo olarak listele. Sütunlar: molekül, organizma, hangi strese karşı, nasıl gösterildiği, ürün olarak denenip denenmediği. Her satırın hangi makaleden geldiğini yaz. Makalelerde olmayan bilgi için hücreyi boş bırak.",
+      cols: ["Molekül", "Organizma", "Stres türü", "Ürün denemesi", "Kaynak"] }
+  };
+
+  // A group opens its own link (…#g10); without one the page keeps its neutral example.
+  const key = (location.hash || "").slice(1);
+  const d = GROUPS[key];
+  if (d) {
+    document.getElementById("topicCap").textContent = "Senin konun";
+    document.querySelectorAll("[data-g]").forEach(el => {
+      const k = el.dataset.g;
+      if (k === "terms") el.replaceChildren(...d.terms.map(t => { const s = document.createElement("span"); s.className = "chip"; s.textContent = t; return s; }));
+      else if (k === "cols") el.replaceChildren(...d.cols.map(t => { const th = document.createElement("th"); th.textContent = t; return th; }));
+      else el.textContent = d[k];
+    });
+  }
+
+  // Text size: four steps, remembered on this device when the browser allows it
+  const SIZES = [87.5, 100, 112.5, 125, 137.5];
+  let si = 1;
+  try { const v = parseInt(localStorage.getItem("rehber-boyut"), 10); if (v >= 0 && v < SIZES.length) si = v; } catch (e) {}
+  const down = document.getElementById("sizeDown"), up = document.getElementById("sizeUp");
+  function applySize() {
+    document.documentElement.style.fontSize = SIZES[si] + "%";
+    down.disabled = si === 0; up.disabled = si === SIZES.length - 1;
+    try { localStorage.setItem("rehber-boyut", String(si)); } catch (e) {}
+  }
+  down.addEventListener("click", () => { if (si > 0) { si--; applySize(); } });
+  up.addEventListener("click", () => { if (si < SIZES.length - 1) { si++; applySize(); } });
+  applySize();
+
+  // Quizzes
+  const answered = new Set();
+  const score = document.getElementById("score");
+  const total = document.querySelectorAll(".quiz").length;
+  let right = 0;
+  document.querySelectorAll(".quiz").forEach(q => {
+    const n = q.dataset.quiz, fb = q.querySelector(".feedback");
+    q.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
+      const ok = o.dataset.answer === "1";
+      if (!answered.has(n)) { answered.add(n); if (ok) right++; score.textContent = total + " sorudan " + answered.size + " tanesini cevapladın, " + right + " tanesini ilk denemede bildin."; }
+      if (ok) {
+        o.dataset.state = "right";
+        q.querySelectorAll(".opt").forEach(x => x.disabled = true);
+        fb.textContent = fb.dataset.ok; fb.className = "feedback ok";
+      } else {
+        o.dataset.state = "wrong"; o.disabled = true;
+        fb.textContent = fb.dataset.no + " Diğer şıkkı dene."; fb.className = "feedback no";
+      }
+    }));
+  });
+
+  // Copy buttons
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    const p = b.parentElement.querySelector("p:not(.for)"), label = b.querySelector("span");
+    const done = () => { label.textContent = "Kopyalandı"; setTimeout(() => { label.textContent = "Kopyala"; }, 1600); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); label.textContent = "Seçildi"; };
+    try { navigator.clipboard.writeText(p.textContent).then(done, fallback); } catch (e) { fallback(); }
+  }));
+
+  // Chapter bar: jump and show where you are (the group hash stays untouched)
+  const links = Array.from(document.querySelectorAll(".chapters a"));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  links.forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const t = document.getElementById(a.dataset.ch);
+    if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }));
+  let last;
+  function setCurrent(id) {
+    if (id === last) return; last = id;
+    links.forEach(a => {
+      const on = a.dataset.ch === id;
+      a.setAttribute("aria-current", String(on));
+      if (on) a.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+  }
+  const chapters = Array.from(document.querySelectorAll(".chapter[data-ch]"));
+  function onScroll() {
+    let cur = null;
+    for (const c of chapters) { if (c.getBoundingClientRect().top < window.innerHeight * 0.35) cur = c.dataset.ch; }
+    setCurrent(cur);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Print appendix: only the topic shown
+  const pt = document.getElementById("printTerms");
+  const p = document.createElement("p");
+  p.textContent = Array.from(document.querySelectorAll('[data-g="terms"] .chip')).map(c => c.textContent).join(", ");
+  pt.append(p);
+})();
+</script>
+
+</body>
+</html>
