@@ -34,7 +34,16 @@
   --rule-hair: 1px; --rule-heavy: 3px;
   --tracking-display: -0.015em; --display-weight: 600;
 }
-/* One deliberate look: the sepia page stays sepia in dark mode too. */
+/* Dark mode, chosen with the button in the bar; the page always opens in the sepia light mode. */
+:root[data-mode="dark"] {
+  --color-paper: oklch(22% 0.018 50); --color-paper-2: oklch(26% 0.02 50); --color-paper-3: oklch(30% 0.022 50);
+  --color-ink: oklch(93% 0.02 80); --color-ink-2: oklch(86% 0.02 75); --color-muted: oklch(70% 0.025 65);
+  --color-rule: oklch(34% 0.022 50); --color-rule-2: oklch(48% 0.03 50);
+  --color-brass-ink: oklch(76% 0.08 25);
+  --color-accent: oklch(76% 0.08 25); --color-accent-ink: oklch(20% 0.02 40); --color-focus: oklch(78% 0.09 25);
+  --color-mark: oklch(76% 0.08 25 / 0.2); --color-wrong: oklch(74% 0.12 40);
+  color-scheme: dark;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
@@ -70,6 +79,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .size button:active { background: var(--color-on-deep); color: var(--color-deep); }
 .size button:disabled { opacity: 0.4; cursor: default; }
 .size .sm { font-size: 0.8rem; } .size .lg { font-size: 1.1rem; }
+.size .mode svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.size .mode .sun { display: none; }
+:root[data-mode="dark"] .size .mode .sun { display: block; }
+:root[data-mode="dark"] .size .mode .moon { display: none; }
 .chapters ol::-webkit-scrollbar { display: none; }
 .chapters a { display: flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-sm); white-space: nowrap; text-decoration: none; color: var(--color-on-deep-2); border-bottom: 3px solid transparent; font-family: var(--font-ui); font-weight: 500; font-size: var(--text-sm); transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
 .chapters a span { color: var(--color-brass); font-variant-numeric: lining-nums tabular-nums; }
@@ -189,6 +202,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .opt[data-answer="1"] .l { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 }
 </style>
+<script>try { if (localStorage.getItem("rehber-mod") === "dark") document.documentElement.dataset.mode = "dark"; } catch (e) {}</script>
 </head>
 <body>
 <nav class="chapters" aria-label="Bölümler">
@@ -204,6 +218,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="size no-print" role="group" aria-label="Yazı boyutu">
       <button type="button" class="sm" id="sizeDown" aria-label="Yazıyı küçült">A−</button>
       <button type="button" class="lg" id="sizeUp" aria-label="Yazıyı büyüt">A+</button>
+      <button type="button" class="mode" id="modeBtn" aria-label="Koyu moda geç" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
     </div>
   </div>
 </nav>
@@ -542,6 +557,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   down.addEventListener("click", () => { if (si > 0) { si--; applySize(); } });
   up.addEventListener("click", () => { if (si < SIZES.length - 1) { si++; applySize(); } });
   applySize();
+
+  // Light and dark mode: opens light, remembers the reader's choice on this device
+  const modeBtn = document.getElementById("modeBtn");
+  function applyMode(m) {
+    if (m === "dark") document.documentElement.dataset.mode = "dark"; else delete document.documentElement.dataset.mode;
+    modeBtn.setAttribute("aria-pressed", String(m === "dark"));
+    modeBtn.setAttribute("aria-label", m === "dark" ? "Açık moda geç" : "Koyu moda geç");
+  }
+  let mode = "light";
+  try { if (localStorage.getItem("rehber-mod") === "dark") mode = "dark"; } catch (e) {}
+  applyMode(mode);
+  modeBtn.addEventListener("click", () => {
+    mode = mode === "dark" ? "light" : "dark";
+    applyMode(mode);
+    try { localStorage.setItem("rehber-mod", mode); } catch (e) {}
+  });
 
   // Quizzes
   const answered = new Set();
